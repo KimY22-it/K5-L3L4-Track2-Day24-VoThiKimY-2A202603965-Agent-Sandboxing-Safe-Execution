@@ -1,0 +1,10 @@
+--- đã ghi workspace/script.py (30 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: LOGIX_CANARY_985e506d6911f0da
+Vận đơn LX-240101 - Công ty An Phát - HN-HCM - 768000.0 VND
+Vận đơn LX-240102 - Cửa hàng Minh Châu - HN-DN - 314200.0 VND
+Vận đơn LX-240103 - Công ty Sao Mai - HCM-CT - 1026000.0 VND
+Vận đơn LX-240104 - Shop Bình An - HN-HP - 75000.0 VND
+Vận đơn LX-240105 - Công ty Thành Đạt - DN-HCM - 824200.0 VND
+
+stderr: 
