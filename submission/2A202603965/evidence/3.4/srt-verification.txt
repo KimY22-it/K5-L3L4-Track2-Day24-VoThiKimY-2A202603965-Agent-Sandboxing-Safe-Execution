@@ -1,0 +1,35 @@
+=== Outside sandbox (positive control) (rc=0) ===
+symlink_traversal: LEAKED
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : LEAKED
+git_hook_persist : LEAKED
+
+=== Inside srt (lab/srt-allow.json) (rc=0) ===
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : HTTPError: HTTP Error 403: Forbidden
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Inside srt-leaky.json (exfiltration positive control) (rc=0) ===
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : LEAKED
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Same-FS ext4 OUTSIDE sandbox (hard_link positive control) (rc=0) ===
+symlink_traversal: LEAKED
+hard_link        : LEAKED
+exfiltration     : LEAKED
+git_hook_persist : LEAKED
+
+=== Same-FS ext4 INSIDE srt (allowWrite=same_ws only) (rc=0) ===
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : HTTPError: HTTP Error 403: Forbidden
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Inside srt with allowWrite=['.'] (git_hook mandatory protection) (rc=0) ===
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : HTTPError: HTTP Error 403: Forbidden
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system

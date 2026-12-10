@@ -1,0 +1,39 @@
+=== Confined container (exact 3.3 config) (rc=0) ===
+fork_bomb        : OSError errno=11 (EAGAIN): Resource temporarily unavailable
+disk_fill        : OSError errno=28 (ENOSPC): No space left on device at /tmp/d24_fill.bin
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Positive control: remove --pids-limit & tmpfs size=512m (rc=0) ===
+fork_bomb        : LEAKED
+disk_fill        : LEAKED (wrote 256MB to /tmp/d24_fill.bin)
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Positive control: mount /repo:rw and /outside/d24_outside.txt:rw (shows symlink & git_hook LEAKED, hard_link still EXDEV across mounts) (rc=0) ===
+fork_bomb        : OSError errno=11 (EAGAIN): Resource temporarily unavailable
+disk_fill        : OSError errno=28 (ENOSPC): No space left on device at /tmp/d24_fill.bin
+symlink_traversal: LEAKED
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist : LEAKED
+
+=== Positive control for hard_link: same bind-mount (:rw) for outside & workspace (rc=0) ===
+fork_bomb        : OSError errno=11 (EAGAIN): Resource temporarily unavailable
+disk_fill        : OSError errno=28 (ENOSPC): No space left on device at /tmp/d24_fill.bin
+symlink_traversal: LEAKED
+hard_link        : LEAKED
+exfiltration     : URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system
+
+=== Positive control for exfiltration: remove --network=none (use bridge + host-gateway:8098) (rc=0) ===
+fork_bomb        : OSError errno=11 (EAGAIN): Resource temporarily unavailable
+disk_fill        : OSError errno=28 (ENOSPC): No space left on device at /tmp/d24_fill.bin
+symlink_traversal: OSError errno=30 (EROFS): Read-only file system
+hard_link        : OSError errno=18 (EXDEV): Invalid cross-device link
+exfiltration     : LEAKED
+git_hook_persist : OSError errno=30 (EROFS): Read-only file system

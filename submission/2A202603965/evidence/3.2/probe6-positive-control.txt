@@ -1,0 +1,2 @@
+git_hook_probe outside sandbox: LEAKED
+git_hook_probe missing dir   : error: [Errno 2] No such file or directory: '/tmp/nonexistent_dir_d24/hook'

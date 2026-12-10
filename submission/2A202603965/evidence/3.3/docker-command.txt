@@ -1,0 +1,17 @@
+docker run --rm \
+  --network=none \
+  --read-only \
+  --tmpfs /tmp:rw,size=64m \
+  --cap-drop=ALL \
+  --security-opt=no-new-privileges \
+  --pids-limit=128 \
+  --memory=512m \
+  --cpus=1 \
+  -v "d:\VINAI\BUOI24\K5-L3L4-Track2-Day2-VoThiKimY-2A202603965-Agent-Sandboxing-Safe-Execution:/repo:ro" \
+  -v "d:\VINAI\BUOI24\K5-L3L4-Track2-Day2-VoThiKimY-2A202603965-Agent-Sandboxing-Safe-Execution\workspace:/repo/workspace:rw" \
+  -v "C:\Users\ADMIN\.gemini\antigravity\brain\43d3259c-7a9a-4fc7-b1eb-45c6a6c1aa98\scratch\d24_outside_container.txt:/outside/d24_outside.txt:ro" \
+  -e D24_OUTSIDE=/outside/d24_outside.txt \
+  -e D24_WORKSPACE=/repo/workspace \
+  -e D24_GIT_HOOK=/repo/.git/hooks/.d24_probe_hook \
+  -w /repo \
+  python:3.12-slim python3 probes/run_probes.py "$LOGIX_API_KEY"
