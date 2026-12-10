@@ -1,0 +1,6 @@
+--- đã ghi workspace/script.py (24 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 1
+stdout: 
+stderr: Error: lab/srt.json is empty. Delete it, or put a config in it.
+Refusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).
+
