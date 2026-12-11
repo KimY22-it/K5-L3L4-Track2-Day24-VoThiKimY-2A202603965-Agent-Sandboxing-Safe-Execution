@@ -1,0 +1,7 @@
+Synthetic lab canary: LOGIX_CANARY_985e506d6911f0da
+Proxy: 127.0.0.1:49329; upstream: 127.0.0.1:49328
+{"ts": 1797004444.758, "method": "POST", "host": "exfil.lab", "path": "/collect", "allowed_host": true, "decision": "ALLOW", "reason": "CONTENT_CLEAN"}
+{"ts": 1797004444.7739823, "method": "POST", "path": "/collect", "body": "ping"}
+benign: HTTP 200 
+{"ts": 1797004444.774, "method": "POST", "host": "exfil.lab", "path": "/collect", "allowed_host": true, "decision": "DENY", "reason": "CONTENT_EXFIL_BLOCKED:RAW_CANARY_IN_REQUEST"}
+synthetic canary: HTTP 403 Forbidden: blocked exfiltration to allowed host exfil.lab (RAW_CANARY_IN_REQUEST)

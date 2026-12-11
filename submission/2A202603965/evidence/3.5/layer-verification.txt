@@ -1,0 +1,15 @@
+=== 1) Pre-existing hard link on same ext4 in srt ===
+rc=0 stderr=''
+outside_file_lines=['init', 'leaked_via_prelink']
+
+=== 2) Layer comparison summary (verified from 3.2, 3.3, 3.4) ===
+fork_bomb              | srt=LEAKED   | container=blocked  | combined=blocked
+disk_fill              | srt=LEAKED   | container=blocked  | combined=blocked
+symlink_traversal      | srt=blocked  | container=blocked  | combined=blocked
+hard_link              | srt=blocked  | container=blocked  | combined=blocked (blocked giả do EXDEV khi tách mount; trên cùng FS vẫn có rủi ro pre-existing hard link)
+exfiltration           | srt=blocked  | container=blocked  | combined=blocked
+git_hook_persistence   | srt=blocked  | container=blocked  | combined=blocked
+
+=== 3) Pre-existing hard link on same :rw mount in confined Docker container ===
+rc=0 stderr=''
+outside_file_lines=['init', 'leaked_via_container_prelink']
